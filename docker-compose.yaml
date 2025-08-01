@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  postgres:
+    build: .
+    container_name: ContDBpractMod3
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: Admin
+      POSTGRES_PASSWORD: dbpassword123
+      POSTGRES_DB: sistema_personal
+      LC_COLLATE: 'es_MX.UTF-8'
+      LC_CTYPE: 'es_MX.UTF-8'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
